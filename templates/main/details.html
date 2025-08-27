@@ -2,12 +2,17 @@
 {% load static %}
 {% block title %}{{ car.model }}{% endblock title %}
 {% block content %}
-  <section>
+
+<section>
     <div class="container">
       <div class="row">
         <div class="col-md-6 col-xs-12">
           <div>
-            <img src="{{ car.image.url }}" alt="" class="img-responsive wc-image">
+            {% if car.image %}
+                <img src="{{ car.image.url }}" alt="{{ car.model }}" class="img-responsive wc-image">
+            {% else %}
+                <img src="{% static 'images/default-car.png' %}" alt="No image" class="img-responsive wc-image">
+            {% endif %}
           </div>
         </div>
         <div class="col-md-6 col-xs-12">
@@ -32,49 +37,49 @@
               <p>
                 <span>Коробка передач</span>
                 <br>
-                <strong>{{ car.get_gearbox_display }}</strong>
+                <strong>{% if car.gearbox %}{{ car.get_gearbox_display }}{% else %}—{% endif %}</strong>
               </p>
             </div>
             <div class="col-md-4 col-sm-6">
               <p>
                 <span>Привод</span>
                 <br>
-                <strong>{{ car.get_drive_unit_display }}</strong>
+                <strong>{% if car.drive_unit %}{{ car.get_drive_unit_display }}{% else %}—{% endif %}</strong>
               </p>
             </div>
             <div class="col-md-4 col-sm-6">
               <p>
                 <span>Пробег</span>
                 <br>
-                <strong>{{ car.mileage }} км</strong>
+                <strong>{% if car.mileage %}{{ car.mileage }} км{% else %}—{% endif %}</strong>
               </p>
             </div>
             <div class="col-md-4 col-sm-6">
               <p>
                 <span>Топливо</span>
                 <br>
-                <strong>{{ car.get_fuel_type_display }}</strong>
+                <strong>{% if car.fuel_type %}{{ car.get_fuel_type_display }}{% else %}—{% endif %}</strong>
               </p>
             </div>
             <div class="col-md-4 col-sm-6">
               <p>
                 <span>Объем двигателя</span>
                 <br>
-                <strong>{{ car.volume }} л</strong>
+                <strong>{% if car.volume %}{{ car.volume }} л{% else %}—{% endif %}</strong>
               </p>
             </div>
             <div class="col-md-4 col-sm-6">
               <p>
                 <span>Кузов</span>
                 <br>
-                <strong>{{ car.get_body_type_display }}</strong>
+                <strong>{% if car.body_type %}{{ car.get_body_type_display }}{% else %}—{% endif %}</strong>
               </p>
             </div>
             <div class="col-md-4 col-sm-6">
               <p>
                 <span>Цвет</span>
                 <br>
-                <strong>{{ car.color }}</strong>
+                <strong>{% if car.color %}{{ car.color }}{% else %}—{% endif %}</strong>
               </p>
             </div>
           </div>
